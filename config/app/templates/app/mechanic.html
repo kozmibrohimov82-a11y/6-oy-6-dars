@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="{% url 'home' %} " class="btn btn-secondary">Back</a><hr>
+<ul>
+    <li>Mechanic name:{{mechanic.full_name}}</li>
+    <li>Mechanic experience: {{service.mechanic.experience_year}}</li>
+    <li>Mechanic phone: {{service.mechanic.phone}}</li>
+    <li>Mechanic image: <img src="{{service.mechanic.image.url}}"></li>
+    <li>Mechanic is_active: {{mechanic.is_active}}</li>
+</ul>
+<hr>
+</body>
+</html>
