@@ -1,6 +1,7 @@
-from django.shortcuts import render
+
 from django.http import HttpRequest
-from torch.nn.functional import rrelu
+from .forms import *
+from django.shortcuts import render, redirect
 
 from .models import *
 def index(request:HttpRequest):
@@ -43,3 +44,39 @@ def mechanic_info(request,mechanic_id):
     }
     return render(request,'app/mechanic.html',context)
 
+def create_service(request):
+    if request.method == 'POST':
+        form = ServiceForm(data=request.POST, files=request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = ServiceForm()
+    context = {
+        'form': form
+    }
+    return render(request, 'app/create_service.html', context)
+def create_servicecategory(request):
+    if request.method == 'POST':
+        form = ServiceCategoryForm(data=request.POST, files=request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = ServiceCategoryForm()
+    context = {
+        'form': form
+    }
+    return render(request, 'app/create_service.html', context)
+def create_mechanic(request):
+    if request.method == 'POST':
+        form = MechanicForm(data=request.POST, files=request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = MechanicForm()
+    context = {
+        'form': form
+    }
+    return render(request, 'app/create_service.html', context)
