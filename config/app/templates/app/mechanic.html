@@ -8,11 +8,23 @@
 <a href="{% url 'home' %} " class="btn btn-secondary">Back</a><hr>
 <ul>
     <li>Mechanic name:{{mechanic.full_name}}</li>
-    <li>Mechanic experience: {{service.mechanic.experience_year}}</li>
-    <li>Mechanic phone: {{service.mechanic.phone}}</li>
-    <li>Mechanic image: <img src="{{service.mechanic.image.url}}"></li>
+    <li>Mechanic experience: {{mechanic.experience_year}}</li>
+    <li>Mechanic phone: {{mechanic.phone}}</li>
+    <li>Mechanic image: <img src="{{mechanic.image.url}}"></li>
     <li>Mechanic is_active: {{mechanic.is_active}}</li>
 </ul>
 <hr>
+<div>
+    <h2><hr>
+        <a href="{% url 'update_mechanic' mechanic.pk %}"style="color:yellow; text-decoration: None; text-shadow: 10px 10px 10px;">
+            Update mechanic
+        </a><hr>
+        <a href="{% url 'delete_mechanic' mechanic.pk %}"style="color:red; text-decoration: None; text-shadow: 10px 10px 10px;">
+            Delete mechanic
+        </a>
+        
+    </h2><hr>
+</div>
+
 </body>
 </html>

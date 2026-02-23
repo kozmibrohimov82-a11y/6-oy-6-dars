@@ -5,14 +5,26 @@
     <title>{{title}}</title>
 </head>
 <body>
-<h1>{{title}}ga</h1>
-<h4>Hush kelibsiz</h4>
+<h1>
+    <a href="{% url 'home' %}" style="color:green; text-decoration: None; text-shadow: 10px 10px 10px;">
+        {{title}}!
+    </a><hr>
+    <a href="{% url 'service_add' %}" style="color:blue; text-decoration: None; text-shadow: 10px 10px 10px;">
+        Add service
+    </a><hr>
+    <a href="{% url 'service_category_add' %}" style="color:blue; text-decoration: None; text-shadow: 10px 10px 10px;">
+        Add servicecategory
+    </a><hr>
+    <a href="{% url 'mechanic_add' %}" style="color:blue; text-decoration: None; text-shadow: 10px 10px 10px;">
+        Add mechanic
+    </a><hr>
+</h1>
 <hr>
 {%for service in services%}
 <ul>
     <li>Category name: {{service.servicecategory.title}}</li>
-    <li>Mechanic name: {{service.mechanic.full_name}}</li>
-    <li>Service name: {{service.title}}</li>
+    <li>Mechanic name: <a href="{% url 'mechanic_detail' service.mechanic.pk %}">{{service.mechanic.full_name}}</a></li>
+    <li>Service name:<a href="{% url 'service_detail' service.pk %}">{{service.title}}</a></li>
     <li>Service price: {{service.price}}</li>
     <li>Mechanic experience: {{service.mechanic.experience_year}}</li>
     <li>Mechanic phone: {{service.mechanic.phone}}</li>

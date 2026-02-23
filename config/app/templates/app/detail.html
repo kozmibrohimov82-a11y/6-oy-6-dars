@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h1>
+    <a href="{% url 'home' %}" style="color:green; text-decoration: None; text-shadow: 10px 10px 10px;">
+        Asosiy menyu!
+    </a>
+    
+</h1>
+
+
+<ul>
+    <li>Service Name: {{ service.title }}</li>
+    <li>description: {{ service.description }}</li>
+    <li>price: {{ service.price }}</li>
+    <li>Category: {{ service.servicecategory.title }}</li>
+    {% if service.image %}
+    <li>Rasmi: <img src="{{ service.image.url }}" width="500px"></li>
+    {% endif %}
+
+</ul>
+<div>
+    <h2><hr>
+        <a href="{% url 'update_service' service.pk %}"style="color:yellow; text-decoration: None; text-shadow: 10px 10px 10px;">
+            Update service
+        </a><hr>
+        <a href="{% url 'delete_service' service.pk %}"style="color:red; text-decoration: None; text-shadow: 10px 10px 10px;">
+            Delete service
+        </a>
+        
+    </h2><hr>
+</div>
+
+
+
+
+</body>
+</html>
